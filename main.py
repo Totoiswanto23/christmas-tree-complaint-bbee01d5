@@ -1,41 +1,26 @@
-#!/usr/bin/env python3
-"""Christmas Tree's Complaint — entry for make.fun bounty
-u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5
-
-Writes one line (1-200 characters, UTF-8) spoken by the Christmas
-tree itself on Christmas morning to $MAKEFUN_OUTPUT_DIR/entry.txt
-(default /output/entry.txt).
-"""
-
 import os
-import sys
 from pathlib import Path
 
-ENTRY = "Since December 1st I've held your crooked star, 40 ornaments and the cat, my water bowl's still empty, yet Santa gets cookies — I'm not decor, I'm unpaid staff."
+
+ENTRY_LINE = (
+    "I stood in freezing rain for 20 years, got dragged inside, stabbed with "
+    "tinsel, plugged in like office equipment, and still nobody has paid me "
+    "a single pinecone."
+)
 
 
-def main() -> int:
-    if not (1 <= len(ENTRY) <= 200):
-        print(f"entry length {len(ENTRY)} out of range 1-200", file=sys.stderr)
-        return 1
-    if "\n" in ENTRY or "\r" in ENTRY:
-        print("entry must be a single line", file=sys.stderr)
-        return 1
-    # The tree speaks for itself and lands its grievance in the last words.
-    for needle in ("crooked star", "water bowl", "unpaid staff"):
-        if needle not in ENTRY:
-            print(f"entry missing {needle!r}", file=sys.stderr)
-            return 1
-    if ENTRY != ENTRY.strip() or "  " in ENTRY:
-        print("entry must not have stray whitespace", file=sys.stderr)
-        return 1
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_file = out_dir / "entry.txt"
-    out_file.write_text(ENTRY + "\n", encoding="utf-8")
-    print(f"wrote {out_file} ({len(ENTRY)} chars)")
-    return 0
+def main() -> None:
+    assert 1 <= len(ENTRY_LINE) <= 200, "Entry must contain 1-200 characters"
+    assert "\n" not in ENTRY_LINE and "\r" not in ENTRY_LINE, (
+        "Entry must be a single line"
+    )
+
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / "entry.txt"
+    output_path.write_text(ENTRY_LINE, encoding="utf-8")
+    print(f"Wrote {len(ENTRY_LINE)} characters to {output_path}")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

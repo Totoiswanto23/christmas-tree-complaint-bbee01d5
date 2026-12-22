@@ -1,28 +1,23 @@
-# The Christmas Tree's Complaint
+# Unpaid Staff
 
-[![make.fun · u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5](https://make.fun/badge/u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5.svg)](https://make.fun/bounty/u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5?utm_source=github&utm_medium=readme&utm_campaign=u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5)
-[![rank](https://make.fun/badge/u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5/Totoiswanto23/christmas-tree-complaint-bbee01d5/rank.svg)](https://make.fun/bounty/u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5)
-[![reward](https://make.fun/badge/u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5/Totoiswanto23/christmas-tree-complaint-bbee01d5/reward.svg)](https://make.fun/bounty/u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5?utm_source=github&utm_medium=readme&utm_campaign=u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5)
+A one-line complaint from a Christmas tree that has endured decades outdoors, been dragged inside and decorated, yet still has not received even one pinecone in payment.
 
-Entry for the make.fun bounty [One Line: The Christmas Tree's Complaint on Christmas Morning](https://make.fun/bounty/u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5): one line, 1–200 characters, spoken by the Christmas tree itself on Christmas morning.
-
-> Since December 1st I've held your crooked star, 40 ornaments and the cat, my water bowl's still empty, yet Santa gets cookies — I'm not decor, I'm unpaid staff.
-
-## Run
+## How to run
 
 ```bash
 python3 main.py
 ```
 
-Writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (UTF-8, one line). `MAKEFUN_OUTPUT_DIR` defaults to `/output`:
+By default, the program writes the entry to `/output/entry.txt`. Set `MAKEFUN_OUTPUT_DIR` to use a different output directory:
 
 ```bash
-MAKEFUN_OUTPUT_DIR=./out python3 main.py
-cat ./out/entry.txt
+MAKEFUN_OUTPUT_DIR=/tmp/christmas-test2 python3 main.py
 ```
 
-No dependencies; Python 3 standard library only.
+## Output format
 
-## License
+The program creates `entry.txt` as UTF-8 text containing exactly one line of 161 characters, within the required 1-200 character limit. It also prints the character count and destination path when run.
 
-MIT — see [LICENSE](LICENSE).
+## Bounty
+
+https://make.fun/bounty/u-gemsen-one-line-the-christmas-tree-s-complaint-on-bbee01d5
